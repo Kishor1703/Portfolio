@@ -11,19 +11,35 @@ export default function CertificatesSection({
 }) {
   return (
     <>
-      <section id="Certificates" className="section-pad" style={{ padding: "8rem 4rem", maxWidth: "1200px", margin: "0 auto" }}>
+      <section id="Certificates" className="section-pad certificates-section" style={{ padding: "8rem 4rem", maxWidth: "1200px", margin: "0 auto" }}>
         <FadeSection>
-          <div style={{ marginBottom: "3rem" }}>
-            <span className="tag" style={{ marginBottom: "1rem", display: "inline-block" }}>
-              Achievements
-            </span>
-            <h2 style={{ fontFamily: "'Syne',sans-serif", fontSize: "clamp(2rem,4vw,3rem)", fontWeight: 800 }}>
-              My <span className="grad-text">Certificates</span>
-            </h2>
+          <div className="certificates-hero glass-card">
+            <div className="certificates-copy">
+              <span className="tag" style={{ marginBottom: "1rem", display: "inline-block" }}>
+                Achievements
+              </span>
+              <h2 className="certificates-title">
+                Proof of <span className="grad-text">Craft</span>
+              </h2>
+              <p className="certificates-subtitle">
+                A curated collection of internships, projects, and coursework that reflect how I learn, build, and ship.
+              </p>
+            </div>
+
+            <div className="certificates-stats">
+              <div className="cert-stat-card">
+                <strong>{filteredCerts.length}</strong>
+                <span>{certTab === "All" ? "Visible credentials" : `${certTab} credentials`}</span>
+              </div>
+              <div className="cert-stat-card">
+                <strong>3</strong>
+                <span>Tracks covered</span>
+              </div>
+            </div>
           </div>
         </FadeSection>
 
-        <div style={{ display: "flex", gap: "0.8rem", marginBottom: "2.5rem", flexWrap: "wrap" }}>
+        <div className="cert-filter-row">
           {CERT_TABS.map((tab) => (
             <button key={tab} className={`cert-tab ${certTab === tab ? "active" : ""}`} onClick={() => onSelectTab(tab)}>
               {tab}
@@ -31,54 +47,55 @@ export default function CertificatesSection({
           ))}
         </div>
 
-        <div className="grid-3" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "1.5rem" }}>
+        <div className="certificates-grid">
           {filteredCerts.map((cert, index) => (
             <FadeSection key={`${cert.title}-${index}`} style={{ transitionDelay: `${index * 0.08}s` }}>
-              <div className="glass-card" style={{ padding: "2rem", cursor: "pointer" }}>
-                {cert.image ? (
-                  <div
-                    className="cert-img-wrap"
-                    onClick={() => onOpenCert(cert)}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter" || event.key === " ") {
-                        onOpenCert(cert);
-                      }
-                    }}
-                  >
-                    <img className="cert-img" src={cert.image} alt={`${cert.title} certificate`} />
-                  </div>
-                ) : (
-                  <div
-                    style={{
-                      width: "56px",
-                      height: "56px",
-                      borderRadius: "16px",
-                      background: "linear-gradient(135deg,rgba(0,229,255,0.15),rgba(168,85,247,0.2))",
-                      border: "1px solid rgba(255,255,255,0.1)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      fontSize: "1.8rem",
-                      lineHeight: 1,
-                      textAlign: "center",
-                      margin: "0 auto 1.2rem",
-                    }}
-                  >
-                    {cert.emoji}
-                  </div>
-                )}
+              <article className="glass-card cert-showcase-card">
+                <button
+                  type="button"
+                  className="cert-preview-button"
+                  onClick={() => onOpenCert(cert)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      onOpenCert(cert);
+                    }
+                  }}
+                >
+                  {cert.image ? (
+                    <div className="cert-img-wrap cert-showcase-media">
+                      <img className="cert-img" src={cert.image} alt={`${cert.title} certificate`} />
+                    </div>
+                  ) : (
+                    <div className="cert-showcase-fallback">{cert.emoji}</div>
+                  )}
+                </button>
 
-                <h3 style={{ fontFamily: "'Syne',sans-serif", fontWeight: 700, fontSize: "1rem", marginBottom: "0.5rem" }}>{cert.title}</h3>
-                <p style={{ color: "#8888aa", fontSize: "0.85rem", marginBottom: "1rem" }}>{cert.org}</p>
-                <span className="tag" style={{ background: "rgba(0,229,255,0.08)", borderColor: "rgba(0,229,255,0.2)", color: "#00e5ff" }}>
-                  {cert.type}
-                </span>
-              </div>
+                <div className="cert-showcase-content">
+                  <div className="cert-showcase-topline">
+                    <span className="cert-showcase-index">#{String(index + 1).padStart(2, "0")}</span>
+                    <span className="tag cert-type-tag">{cert.type}</span>
+                  </div>
+
+                  <h3 className="cert-showcase-title">{cert.title}</h3>
+                  <p className="cert-showcase-org">{cert.org}</p>
+
+                  <button type="button" className="cert-view-link" onClick={() => onOpenCert(cert)}>
+                    View certificate
+                  </button>
+                </div>
+              </article>
             </FadeSection>
           ))}
         </div>
+
+        {filteredCerts.length === 0 ? (
+          <FadeSection>
+            <div className="glass-card cert-empty-state">
+              <h3>No certificates in this track yet</h3>
+              <p>Try another filter to explore internships, coursework, and project credentials.</p>
+            </div>
+          </FadeSection>
+        ) : null}
       </section>
 
       <CertificateModal activeCert={activeCert} onClose={onCloseCert} />
