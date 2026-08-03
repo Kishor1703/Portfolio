@@ -14,6 +14,23 @@ export default function ThreeBackground() {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isMobile = window.innerWidth < 768;
     const isLowPower = prefersReducedMotion || isMobile;
+    const sceneConfig = {
+      planetX: isMobile ? 1.35 : 3.1,
+      planetY: isMobile ? -0.2 : -0.7,
+      planetZ: isMobile ? -1.8 : -2.8,
+      moonX: isMobile ? 1.45 : 2.15,
+      moonY: isMobile ? 0.45 : 0.6,
+      moonZ: isMobile ? 0.28 : 0.4,
+      orbitRadius: isMobile ? 1.55 : 2.2,
+      distantX: isMobile ? -2.2 : -3.9,
+      distantY: isMobile ? 1.25 : 1.7,
+      distantZ: isMobile ? -3.4 : -4.5,
+      heroScale: isMobile ? 1.2 : 1,
+      driftX: isMobile ? 0.45 : 1.1,
+      driftY: isMobile ? 0.3 : 0.7,
+      rotateY: isMobile ? 0.1 : 0.18,
+      rotateX: isMobile ? 0.08 : 0.12,
+    };
 
     const scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2("#070916", isLowPower ? 0.1 : 0.085);
@@ -24,7 +41,7 @@ export default function ThreeBackground() {
       0.1,
       100,
     );
-    camera.position.set(0, 0, 11);
+    camera.position.set(0, 0, isMobile ? 9.5 : 11);
 
     const renderer = new THREE.WebGLRenderer({
       alpha: true,
@@ -66,26 +83,26 @@ export default function ThreeBackground() {
       new THREE.SphereGeometry(1.5, isLowPower ? 18 : 24, isLowPower ? 18 : 24),
       planetMaterial,
     );
-    planet.position.set(3.1, -0.7, -2.8);
+    planet.position.set(sceneConfig.planetX, sceneConfig.planetY, sceneConfig.planetZ);
 
     const moonPivot = new THREE.Group();
-    moonPivot.position.set(3.1, -0.7, -2.8);
+    moonPivot.position.set(sceneConfig.planetX, sceneConfig.planetY, sceneConfig.planetZ);
 
     const moon = new THREE.Mesh(
       new THREE.SphereGeometry(0.34, isLowPower ? 12 : 16, isLowPower ? 12 : 16),
       moonMaterial,
     );
-    moon.position.set(2.15, 0.6, 0.4);
+    moon.position.set(sceneConfig.moonX, sceneConfig.moonY, sceneConfig.moonZ);
 
     const orbitRing = new THREE.Mesh(
-      new THREE.TorusGeometry(2.2, 0.03, 8, isLowPower ? 48 : 72),
+      new THREE.TorusGeometry(sceneConfig.orbitRadius, 0.03, 8, isLowPower ? 48 : 72),
       new THREE.MeshBasicMaterial({
         color: "#7dd3fc",
         transparent: true,
         opacity: isLowPower ? 0.12 : 0.18,
       }),
     );
-    orbitRing.position.set(3.1, -0.7, -2.8);
+    orbitRing.position.set(sceneConfig.planetX, sceneConfig.planetY, sceneConfig.planetZ);
     orbitRing.rotation.set(1.1, 0.3, 0.28);
 
     const distantPlanet = new THREE.Mesh(
@@ -99,10 +116,11 @@ export default function ThreeBackground() {
         opacity: 0.7,
       }),
     );
-    distantPlanet.position.set(-3.9, 1.7, -4.5);
+    distantPlanet.position.set(sceneConfig.distantX, sceneConfig.distantY, sceneConfig.distantZ);
 
     moonPivot.add(moon);
     heroGroup.add(planet, moonPivot, orbitRing, distantPlanet);
+    heroGroup.scale.setScalar(sceneConfig.heroScale);
 
     const starCount = prefersReducedMotion ? 0 : isMobile ? 180 : 420;
     const starPositions = new Float32Array(starCount * 3);
@@ -188,10 +206,10 @@ export default function ThreeBackground() {
       distantPlanet.position.y = 1.7 + Math.sin(elapsed * 0.22) * 0.22;
       nebula.rotation.z = Math.sin(elapsed * 0.04) * 0.08;
 
-      heroGroup.position.x += ((pointer.x * 1.1) - heroGroup.position.x) * 0.02;
-      heroGroup.position.y += ((pointer.y * 0.7) - heroGroup.position.y) * 0.02;
-      heroGroup.rotation.y += (((pointer.x * 0.18) + elapsed * 0.03) - heroGroup.rotation.y) * 0.02;
-      heroGroup.rotation.x += (((-pointer.y * 0.12) + Math.sin(elapsed * 0.25) * 0.04) - heroGroup.rotation.x) * 0.02;
+      heroGroup.position.x += ((pointer.x * sceneConfig.driftX) - heroGroup.position.x) * 0.02;
+      heroGroup.position.y += ((pointer.y * sceneConfig.driftY) - heroGroup.position.y) * 0.02;
+      heroGroup.rotation.y += (((pointer.x * sceneConfig.rotateY) + elapsed * 0.03) - heroGroup.rotation.y) * 0.02;
+      heroGroup.rotation.x += (((-pointer.y * sceneConfig.rotateX) + Math.sin(elapsed * 0.25) * 0.04) - heroGroup.rotation.x) * 0.02;
 
       stars.rotation.y = elapsed * 0.008;
       stars.rotation.x = Math.sin(elapsed * 0.08) * 0.04;

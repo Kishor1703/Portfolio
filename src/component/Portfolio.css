@@ -57,7 +57,11 @@ body {
 
 @media (max-width: 768px) {
   .three-background canvas {
-    opacity: 0.5;
+    opacity: 0.68;
+  }
+
+  .orb {
+    opacity: 0.9;
   }
 }
 
