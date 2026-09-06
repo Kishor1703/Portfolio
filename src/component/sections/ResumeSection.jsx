@@ -23,7 +23,7 @@ export default function ResumeSection() {
         <div className="grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3rem" }}>
           <div>
             <h3 style={{ fontFamily: "'Syne',sans-serif", fontWeight: 700, fontSize: "1rem", color: "#00e5ff", marginBottom: "2rem", letterSpacing: "0.1em", textTransform: "uppercase" }}>
-              Internship
+              Experience
             </h3>
             {EXPERIENCE.map((experience, index) => (
               <div key={experience.role} style={{ display: "flex", gap: "1.2rem", marginBottom: "2rem" }}>

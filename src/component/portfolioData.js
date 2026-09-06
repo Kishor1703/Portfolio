@@ -17,19 +17,25 @@ export const RESUME_PDF = resumePdf;
 export const NAV = ["Home", "About", "Projects", "Resume", "Certificates", "Contact"];
 
 export const SKILLS = [
-  { name: "Java", level: 80 },
-  { name: "React.js", level: 88 },
-  { name: "HTML5 / CSS3 / Bootstrap / Tailwind", level: 90 },
-  { name: "Spring Boot & Hibernate", level: 72 },
-  { name: "PostgreSQL / MySQL / MongoDB", level: 78 },
-  { name: "Docker & GitHub Actions", level: 70 },
+  "Analytical Problem Solving",
+  "Requirement Analysis",
+  "Client Communication",
+  "Technical Documentation",
+  "Project Coordination",
+  "Dashboards & Reporting",
+  "Team Collaboration",
+  "Attention to Detail",
+  "Adaptability",
 ];
 
 export const EXPERTISE = [
+  { emoji: "💻", title: "Languages", tech: ["Java", "JavaScript"] },
   { emoji: "🌐", title: "Frontend", tech: ["React.js", "HTML5", "CSS3", "Bootstrap", "Tailwind CSS"] },
-  { emoji: "⚙️", title: "Backend", tech: ["Spring Boot", "Hibernate", "Python Flask", "Node.js", "Express.js"] },
-  { emoji: "🚀", title: "DevOps & Cloud", tech: ["Docker", "GitHub Actions", "Render", "Vercel", "Linux"] },
+  { emoji: "⚙️", title: "Backend", tech: ["Spring Boot", "Node.js", "Express.js", "REST API Design", "Python Flask"] },
+  { emoji: "📱", title: "Mobile", tech: ["Flutter"] },
   { emoji: "🗄️", title: "Databases", tech: ["PostgreSQL", "MySQL", "MongoDB"] },
+  { emoji: "🚀", title: "DevOps & Cloud", tech: ["Docker", "Jenkins", "Git", "GitHub", "Vercel", "Render"] },
+  { emoji: "🤖", title: "AI-Assisted Development", tech: ["Cursor", "Claude Code", "Codex", "GitHub Copilot"] },
 ];
 
 export const PROJECTS = [
@@ -101,13 +107,14 @@ export const PROJECTS = [
 
 export const EXPERIENCE = [
   {
-    role: "Freelance Full Stack Developer",
-    company: "Self-Employed",
-    period: "Apr 2025 - Present",
+    role: "Full Stack Developer (Freelance)",
+    company: "Txtilpros",
+    period: "Mar 2026 - Present",
     points: [
-      "Currently building full-stack web applications for clients using modern frontend and backend technologies.",
-      "Handling end-to-end development including UI implementation, API integration, database design, and deployment.",
-      "Collaborating directly with clients to translate requirements into scalable and responsive digital products.",
+      "Developed and maintained business web and Flutter mobile applications, including LoomTrack and the Txtilpros Employee Management Portal.",
+      "Built responsive interfaces using React.js and cross-platform apps using Flutter.",
+      "Developed and integrated REST APIs using Node.js, Express.js, and MongoDB.",
+      "Worked directly with clients on requirements, feature development, testing, troubleshooting, and deployment.",
     ],
   },
   {
@@ -115,9 +122,10 @@ export const EXPERIENCE = [
     company: "MailerJobs, Bangalore",
     period: "Jan 2025 - Mar 2025",
     points: [
-      "Contributed to the development and enhancement of the MailerJobs recruitment portal.",
-      "Developed frontend and backend features using React.js, MySQL, and Python Flask.",
-      "Handled deployment and hosting using Hostinger and managed integrations with WordPress.",
+      "Built and enhanced the MailerJobs recruitment portal used by active job seekers and employers.",
+      "Developed React.js components and Flask REST APIs, improving data retrieval speed and UI responsiveness.",
+      "Optimised slow SQL queries, reducing average response time and improving portal performance.",
+      "Managed deployment on Hostinger and handled WordPress integrations for content features.",
     ],
   },
   {
@@ -177,20 +185,7 @@ export const SOCIAL_LINKS = [
 
 export const ABOUT_TAGS = ["Full Stack", "DevOps", "Cloud"];
 
-export const TECHNICAL_SKILLS = [
-  "Java",
-  "React.js",
-  "Spring Boot",
-  "Python Flask",
-  "Node.js",
-  "Docker",
-  "GitHub Actions",
-  "PostgreSQL",
-  "MySQL",
-  "MongoDB",
-  "Linux",
-  "Git",
-];
+export const TECHNICAL_SKILLS = EXPERTISE.flatMap(({ tech }) => tech);
 
 export const CONTACT_INFO = [
   { icon: "📧", label: "Email", val: "pskishor196@gmail.com", color: "#00e5ff" },

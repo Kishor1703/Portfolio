@@ -1,5 +1,5 @@
 import { ABOUT_TAGS, EXPERTISE, SKILLS } from "../portfolioData";
-import { FadeSection, SkillBar } from "../portfolioComponents";
+import { FadeSection } from "../portfolioComponents";
 
 export default function AboutSection() {
   return (
@@ -23,7 +23,7 @@ export default function AboutSection() {
               <span className="grad-text2">My Story</span>
             </h3>
             <p style={{ color: "#8888aa", lineHeight: 1.8, fontSize: "0.93rem", marginBottom: "1rem" }}>
-              Motivated Computer Science graduate currently working as a Freelance Full Stack Developer. Hands-on experience in building scalable web applications, with growing knowledge in Docker, CI/CD pipelines, cloud deployment, and automating workflows using GitHub Actions.
+              Computer Science graduate (2025) working as a Freelance Full Stack Developer at Txtilpros. Experienced in building business web and Flutter mobile applications, integrating REST APIs, and working directly with clients from requirements through testing and deployment.
             </p>
             <p style={{ color: "#8888aa", lineHeight: 1.8, fontSize: "0.93rem" }}>
               Seeking an entry-level Software / DevOps Engineer role.
@@ -64,11 +64,13 @@ export default function AboutSection() {
         <FadeSection style={{ transitionDelay: "0.3s" }}>
           <div className="glass-card" style={{ padding: "2rem", height: "100%" }}>
             <h3 style={{ fontFamily: "'Syne',sans-serif", fontWeight: 700, fontSize: "1.2rem", marginBottom: "1.5rem" }}>
-              <span className="grad-text2">My Skills</span>
+              <span className="grad-text2">Core Competencies</span>
             </h3>
-            {SKILLS.map((skill) => (
-              <SkillBar key={skill.name} {...skill} />
-            ))}
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem" }}>
+              {SKILLS.map((skill) => (
+                <span key={skill} className="tag">{skill}</span>
+              ))}
+            </div>
           </div>
         </FadeSection>
       </div>
