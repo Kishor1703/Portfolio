@@ -2,6 +2,7 @@ import { PROJECTS } from "../portfolioData";
 import { FadeSection, SectionHeading } from "../portfolioComponents";
 import ProjectCover from "./ProjectCover";
 import SocialIcon from "./SocialIcon";
+import Icon from "../Icon";
 
 export default function ProjectsSection() {
   return (
@@ -14,7 +15,7 @@ export default function ProjectsSection() {
             <article className="glass-card project-card" data-tilt>
               <div className="project-media">
                 <ProjectCover project={project} />
-                <span className="project-icon" aria-hidden="true">{project.icon}</span>
+                <span className="project-icon"><Icon name={project.icon} /></span>
               </div>
               <div className="project-body">
                 <h3>{project.title}</h3>

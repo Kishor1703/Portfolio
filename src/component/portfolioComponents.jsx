@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useCountUp, useFadeIn } from "./portfolioHooks";
+import Icon from "./Icon";
 
 export function FadeSection({ children, style }) {
   const ref = useFadeIn();
@@ -66,7 +67,7 @@ export function StatCard({ icon, val, suffix, label, run, style }) {
 
   return (
     <div className={`stat-card ${run ? "is-running" : ""}`} style={style}>
-      <div className="stat-icon" aria-hidden="true">{icon}</div>
+      <div className="stat-icon"><Icon name={icon} /></div>
       <div className="stat-num grad-text" aria-label={`${val}${suffix}`}>
         {count}
         {suffix}

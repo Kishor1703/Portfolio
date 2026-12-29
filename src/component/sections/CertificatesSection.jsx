@@ -1,5 +1,6 @@
 import { CERT_TABS, CERTS } from "../portfolioData";
 import { CertificateModal, FadeSection, SectionHeading } from "../portfolioComponents";
+import Icon from "../Icon";
 
 export default function CertificatesSection({
   activeCert,
@@ -63,7 +64,7 @@ export default function CertificatesSection({
                         <img className="cert-img" src={cert.thumb ?? cert.image} alt="" loading="lazy" decoding="async" />
                       </div>
                     ) : (
-                      <div className="cert-showcase-fallback">{cert.emoji}</div>
+                      <div className="cert-showcase-fallback"><Icon name={cert.icon} /></div>
                     )}
                   </button>
 

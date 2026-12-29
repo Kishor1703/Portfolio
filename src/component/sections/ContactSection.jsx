@@ -2,6 +2,7 @@ import { useState } from "react";
 import { CONTACT_EMAIL, CONTACT_INFO, SOCIAL_LINKS } from "../portfolioData";
 import { FadeSection, SectionHeading } from "../portfolioComponents";
 import SocialIcon from "./SocialIcon";
+import Icon from "../Icon";
 
 // Entries without a value are hidden. Email falls back to the address used elsewhere on the site.
 const DETAILS = CONTACT_INFO.map((info) =>
@@ -79,7 +80,7 @@ export default function ContactSection() {
           <div className="contact-info-column">
             {DETAILS.map((info) => (
               <div key={info.label} className="glass-card contact-info" style={{ "--tone": info.color }}>
-                <div className="contact-icon" aria-hidden="true">{info.icon}</div>
+                <div className="contact-icon"><Icon name={info.icon} /></div>
                 <div>
                   <div className="contact-label">{info.label}</div>
                   {HREFS[info.label] ? (

@@ -39,18 +39,18 @@ export const SKILLS = [
 ];
 
 export const EXPERTISE = [
-  { emoji: "💻", title: "Languages", tech: ["Java", "JavaScript"] },
-  { emoji: "🌐", title: "Frontend", tech: ["React.js", "HTML5", "CSS3", "Bootstrap", "Tailwind CSS"] },
-  { emoji: "⚙️", title: "Backend", tech: ["Spring Boot", "Node.js", "Express.js", "REST API Design", "Python Flask"] },
-  { emoji: "📱", title: "Mobile", tech: ["Flutter"] },
-  { emoji: "🗄️", title: "Databases", tech: ["PostgreSQL", "MySQL", "MongoDB"] },
-  { emoji: "🚀", title: "DevOps & Cloud", tech: ["Docker", "Jenkins", "Git", "GitHub", "Vercel", "Render"] },
-  { emoji: "🤖", title: "AI-Assisted Development", tech: ["Cursor", "Claude Code", "Codex", "GitHub Copilot"] },
+  { icon: "code", title: "Languages", tech: ["Java", "JavaScript"] },
+  { icon: "globe", title: "Frontend", tech: ["React.js", "HTML5", "CSS3", "Bootstrap", "Tailwind CSS"] },
+  { icon: "settings", title: "Backend", tech: ["Spring Boot", "Node.js", "Express.js", "REST API Design", "Python Flask"] },
+  { icon: "mobile", title: "Mobile", tech: ["Flutter"] },
+  { icon: "database", title: "Databases", tech: ["PostgreSQL", "MySQL", "MongoDB"] },
+  { icon: "cloud", title: "DevOps & Cloud", tech: ["Docker", "Jenkins", "Git", "GitHub", "Vercel", "Render"] },
+  { icon: "sparkles", title: "AI-Assisted Development", tech: ["Cursor", "Claude Code", "Codex", "GitHub Copilot"] },
 ];
 
 export const PROJECTS = [
   {
-    icon: "💼",
+    icon: "briefcase",
     title: "Task Manager Web Application",
     desc: "Built RBAC-based task manager using Spring Boot and PostgreSQL. Manager assigns tasks; employees update progress via Kanban board. Implemented REST APIs, authentication, and drag-and-drop UI",
     tech: ["React.js", "SpringBoot", "PostgreSQL"],
@@ -58,7 +58,7 @@ export const PROJECTS = [
     githubUrl: "",
   },
   {
-    icon: "🧑🏻‍💻",
+    icon: "users",
     title: "TalentSphere",
     desc: "A full-stack job recruitment platform connecting Job Seekers, Recruiters, and Admins. Features role-based authentication, job posting & application management, resume upload, and interactive dashboards for platform monitoring.",
     tech: ["React.js", "Node.js", "Express.js", "MySQL"],
@@ -66,7 +66,7 @@ export const PROJECTS = [
     githubUrl: "",
   },
   {
-    icon: "📝",
+    icon: "file",
     title: "Feedback System",
     desc: "A web-based student feedback system to collect and analyze faculty performance. Features interactive dashboards with real-time data visualization using Chart.js.",
     tech: ["React.js", "Node.js", "MySQL", "Express.js"],
@@ -74,7 +74,7 @@ export const PROJECTS = [
     githubUrl: "",
   },
   {
-    icon: "🏫",
+    icon: "building",
     title: "College Website",
     desc: "Designed and deployed the official website for SSM Institute of Engineering and Technology. Fully responsive and production-ready.",
     tech: ["HTML5", "CSS3", "JavaScript"],
@@ -82,7 +82,7 @@ export const PROJECTS = [
     githubUrl: "",
   },
   {
-    icon: "💰",
+    icon: "wallet",
     title: "Wallet Wise",
     desc: "Full-stack web app to manage lent and returned money efficiently. Features user authentication, responsive UI, and clear financial insights for better money management.",
     tech: ["React.js", "Node.js", "MongoDB", "Express.js"],
@@ -90,7 +90,7 @@ export const PROJECTS = [
     githubUrl: "https://github.com/Kishor1703/WalletWise",
   },
   {
-    icon: "🤖",
+    icon: "sparkles",
     title: "Face Recognition System",
     desc: "Developed a real-time gesture recognition system using OpenCV.",
     tech: ["Python", "OpenCV"],
@@ -98,7 +98,7 @@ export const PROJECTS = [
     githubUrl: "https://github.com/Kishor1703/Face-Recognition",
   },
   {
-    icon: "📱",
+    icon: "mobile",
     title: "Calculator App",
     desc: "Developed a full-featured calculator app using Flutter and Dart.",
     tech: ["Flutter", "Dart"],
@@ -106,7 +106,7 @@ export const PROJECTS = [
     githubUrl: "https://github.com/Kishor1703/Calculator",
   },
   {
-    icon: "📱",
+    icon: "file",
     title: "To-Do List App",
     desc: "Developed a full-featured to-do list app using Flutter and Dart.",
     tech: ["Flutter", "Dart"],
@@ -166,23 +166,23 @@ export const EDUCATION = [
 ];
 
 export const CERTS = [
-  { title: "Full Stack Developer Intern", org: "MailerJobs, Bangalore", type: "Internship", emoji: "💼", image: cert1, thumb: cert1Thumb },
-  { title: "AI & Computer Vision Intern", org: "Maxelerator Foundation", type: "Internship", emoji: "🤖", image: cert2, thumb: cert2Thumb },
-  { title: "College Website", org: "SSM IET", type: "Project", emoji: "🎓", image: cert3, thumb: cert3Thumb },
-  { title: "Feedback System", org: "SSM IET", type: "Project", emoji: "📝", image: cert4, thumb: cert4Thumb },
-  { title: "Designing Course", org: "Qaroo Learnings India PVT", type: "Course", emoji: "📝", image: cert7, thumb: cert7Thumb },
-  { title: "Python", org: "CADD TECHNOLOGIES", type: "Course", emoji: "📝", image: cert8, thumb: cert8Thumb },
-  { title: "Web Technologies", org: "SILICON software services", type: "Course", emoji: "📝", image: cert9, thumb: cert9Thumb },
-  { title: "Internal SIH", org: "SSM IET", type: "Project", emoji: "📝", image: cert11, thumb: cert11Thumb },
-  { title: "Award", org: "SSM IET", type: "Project", emoji: "📝", image: cert5, thumb: cert5Thumb },
-  { title: "College Website", org: "SSM IET", type: "Project", emoji: "🏆", image: cert12, thumb: cert12Thumb },
+  { title: "Full Stack Developer Intern", org: "MailerJobs, Bangalore", type: "Internship", icon: "briefcase", image: cert1, thumb: cert1Thumb },
+  { title: "AI & Computer Vision Intern", org: "Maxelerator Foundation", type: "Internship", icon: "sparkles", image: cert2, thumb: cert2Thumb },
+  { title: "College Website", org: "SSM IET", type: "Project", icon: "graduation", image: cert3, thumb: cert3Thumb },
+  { title: "Feedback System", org: "SSM IET", type: "Project", icon: "file", image: cert4, thumb: cert4Thumb },
+  { title: "Designing Course", org: "Qaroo Learnings India PVT", type: "Course", icon: "file", image: cert7, thumb: cert7Thumb },
+  { title: "Python", org: "CADD TECHNOLOGIES", type: "Course", icon: "file", image: cert8, thumb: cert8Thumb },
+  { title: "Web Technologies", org: "SILICON software services", type: "Course", icon: "file", image: cert9, thumb: cert9Thumb },
+  { title: "Internal SIH", org: "SSM IET", type: "Project", icon: "file", image: cert11, thumb: cert11Thumb },
+  { title: "Award", org: "SSM IET", type: "Project", icon: "graduation", image: cert5, thumb: cert5Thumb },
+  { title: "College Website", org: "SSM IET", type: "Project", icon: "graduation", image: cert12, thumb: cert12Thumb },
 ];
 
 export const STATS = [
-  { icon: "⏱", val: 300, suffix: "+", label: "Hours Worked" },
-  { icon: "💻", val: 3, suffix: "+", label: "Projects Shipped" },
-  { icon: "🏢", val: 2, suffix: "", label: "Internships" },
-  { icon: "🎓", val: 8, suffix: ".01", label: "GPA" },
+  { icon: "clock", val: 300, suffix: "+", label: "Hours Worked" },
+  { icon: "code", val: 3, suffix: "+", label: "Projects Shipped" },
+  { icon: "building", val: 2, suffix: "", label: "Internships" },
+  { icon: "graduation", val: 8, suffix: ".01", label: "GPA" },
 ];
 
 export const CERT_TABS = ["All", "Internship", "Course", "Project"];
@@ -198,9 +198,9 @@ export const ABOUT_TAGS = ["Full Stack", "DevOps", "Cloud"];
 export const TECHNICAL_SKILLS = EXPERTISE.flatMap(({ tech }) => tech);
 
 export const CONTACT_INFO = [
-  { icon: "📧", label: "Email", val: "pskishor196@gmail.com", color: "#00e5ff" },
-  { icon: "📱", label: "Phone", val: "+91 9659844778", color: "#ff6b35" },
-  { icon: "📍", label: "Location", val: "Dindigul, Tamil Nadu", color: "#a855f7" },
+  { icon: "mail", label: "Email", val: "pskishor196@gmail.com", color: "#00e5ff" },
+  { icon: "mobile", label: "Phone", val: "+91 9659844778", color: "#ff6b35" },
+  { icon: "pin", label: "Location", val: "Dindigul, Tamil Nadu", color: "#a855f7" },
 ];
 
 export const HERO_ROLES = ["Full Stack Developer", "Flutter App Developer", "DevOps & Cloud Enthusiast"];

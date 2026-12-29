@@ -1,5 +1,6 @@
 import { ABOUT_TAGS, EXPERTISE, SKILLS } from "../portfolioData";
 import { FadeSection, SectionHeading } from "../portfolioComponents";
+import Icon from "../Icon";
 
 export default function AboutSection() {
   return (
@@ -9,7 +10,7 @@ export default function AboutSection() {
       <div className="about-grid">
         <FadeSection>
           <div className="glass-card about-card">
-            <div className="card-emoji" aria-hidden="true">🚀</div>
+            <div className="card-emoji"><Icon name="rocket" /></div>
             <h3 className="card-title"><span className="grad-text2">My Story</span></h3>
             <p className="about-lead">
               Computer Science graduate (2025) working as a Freelance Full Stack Developer at Txtilpros. Experienced in building business web and Flutter mobile applications, integrating REST APIs, and working directly with clients from requirements through testing and deployment.
@@ -40,7 +41,7 @@ export default function AboutSection() {
         {EXPERTISE.map((item, index) => (
           <FadeSection key={item.title} style={{ transitionDelay: `${(index % 4) * 0.08}s` }}>
             <div className="glass-card skill-card" data-tilt>
-              <span className="skill-icon" aria-hidden="true">{item.emoji}</span>
+              <span className="skill-icon"><Icon name={item.icon} /></span>
               <h4>{item.title}</h4>
               <div className="chip-row">
                 {item.tech.map((tech) => (
