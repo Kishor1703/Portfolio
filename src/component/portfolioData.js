@@ -9,6 +9,16 @@ import cert8 from "../assets/cert/4.jpeg";
 import cert9 from "../assets/cert/7.jpeg";
 import cert11 from "../assets/cert/11.jpeg";
 import cert12 from "../assets/cert/12.jpg";
+import cert1Thumb from "../assets/cert/thumbs/10.webp";
+import cert2Thumb from "../assets/cert/thumbs/6.webp";
+import cert3Thumb from "../assets/cert/thumbs/8.webp";
+import cert4Thumb from "../assets/cert/thumbs/5.webp";
+import cert5Thumb from "../assets/cert/thumbs/1.webp";
+import cert7Thumb from "../assets/cert/thumbs/3.webp";
+import cert8Thumb from "../assets/cert/thumbs/4.webp";
+import cert9Thumb from "../assets/cert/thumbs/7.webp";
+import cert11Thumb from "../assets/cert/thumbs/11.webp";
+import cert12Thumb from "../assets/cert/thumbs/12.webp";
 import resumePdf from "../assets/Kishor_Kumar_Resume.pdf";
 
 export const PROFILE_IMAGE = profileImg;
@@ -156,16 +166,16 @@ export const EDUCATION = [
 ];
 
 export const CERTS = [
-  { title: "Full Stack Developer Intern", org: "MailerJobs, Bangalore", type: "Internship", emoji: "💼", image: cert1 },
-  { title: "AI & Computer Vision Intern", org: "Maxelerator Foundation", type: "Internship", emoji: "🤖", image: cert2 },
-  { title: "College Website", org: "SSM IET", type: "Project", emoji: "🎓", image: cert3 },
-  { title: "Feedback System", org: "SSM IET", type: "Project", emoji: "📝", image: cert4 },
-  { title: "Designing Course", org: "Qaroo Learnings India PVT", type: "Course", emoji: "📝", image: cert7 },
-  { title: "Python", org: "CADD TECHNOLOGIES", type: "Course", emoji: "📝", image: cert8 },
-  { title: "Web Technologies", org: "SILICON software services", type: "Course", emoji: "📝", image: cert9 },
-  { title: "Internal SIH", org: "SSM IET", type: "Project", emoji: "📝", image: cert11 },
-  { title: "Award", org: "SSM IET", type: "Project", emoji: "📝", image: cert5 },
-  { title: "College Website", org: "SSM IET", type: "Project", emoji: "🏆", image: cert12 },
+  { title: "Full Stack Developer Intern", org: "MailerJobs, Bangalore", type: "Internship", emoji: "💼", image: cert1, thumb: cert1Thumb },
+  { title: "AI & Computer Vision Intern", org: "Maxelerator Foundation", type: "Internship", emoji: "🤖", image: cert2, thumb: cert2Thumb },
+  { title: "College Website", org: "SSM IET", type: "Project", emoji: "🎓", image: cert3, thumb: cert3Thumb },
+  { title: "Feedback System", org: "SSM IET", type: "Project", emoji: "📝", image: cert4, thumb: cert4Thumb },
+  { title: "Designing Course", org: "Qaroo Learnings India PVT", type: "Course", emoji: "📝", image: cert7, thumb: cert7Thumb },
+  { title: "Python", org: "CADD TECHNOLOGIES", type: "Course", emoji: "📝", image: cert8, thumb: cert8Thumb },
+  { title: "Web Technologies", org: "SILICON software services", type: "Course", emoji: "📝", image: cert9, thumb: cert9Thumb },
+  { title: "Internal SIH", org: "SSM IET", type: "Project", emoji: "📝", image: cert11, thumb: cert11Thumb },
+  { title: "Award", org: "SSM IET", type: "Project", emoji: "📝", image: cert5, thumb: cert5Thumb },
+  { title: "College Website", org: "SSM IET", type: "Project", emoji: "🏆", image: cert12, thumb: cert12Thumb },
 ];
 
 export const STATS = [
@@ -192,3 +202,7 @@ export const CONTACT_INFO = [
   { icon: "📱", label: "Phone", val: "+91 9659844778", color: "#ff6b35" },
   { icon: "📍", label: "Location", val: "Dindigul, Tamil Nadu", color: "#a855f7" },
 ];
+
+export const HERO_ROLES = ["Full Stack Developer", "Flutter App Developer", "DevOps & Cloud Enthusiast"];
+
+export const CONTACT_EMAIL = "pskishor196@gmail.com";

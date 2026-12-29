@@ -14,9 +14,10 @@ export function useFadeIn() {
       ([entry]) => {
         if (entry.isIntersecting) {
           element.classList.add("visible");
+          observer.disconnect();
         }
       },
-      { threshold: 0.15 },
+      { threshold: 0.08 },
     );
 
     observer.observe(element);
@@ -36,6 +37,7 @@ export function useCountUp(target, run) {
     }
 
     let start = null;
+    let frame = 0;
 
     const step = (timestamp) => {
       if (!start) {
@@ -48,13 +50,13 @@ export function useCountUp(target, run) {
       setValue(Math.round(eased * target));
 
       if (progress < 1) {
-        requestAnimationFrame(step);
+        frame = requestAnimationFrame(step);
       }
     };
 
-    requestAnimationFrame(step);
+    frame = requestAnimationFrame(step);
 
-    return undefined;
+    return () => cancelAnimationFrame(frame);
   }, [run, target]);
 
   return value;

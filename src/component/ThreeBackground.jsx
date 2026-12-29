@@ -57,7 +57,7 @@ export default function ThreeBackground() {
     const pointLight = new THREE.PointLight("#a855f7", isLowPower ? 1.4 : 2.1, 24, 2);
     pointLight.position.set(6, 4, 8);
 
-    const fillLight = new THREE.PointLight("#ff6b35", isLowPower ? 1.1 : 1.5, 22, 2);
+    const fillLight = new THREE.PointLight("#3b6dff", isLowPower ? 1.1 : 1.5, 22, 2);
     fillLight.position.set(-7, -5, 6);
 
     scene.add(ambientLight, pointLight, fillLight);
@@ -108,8 +108,8 @@ export default function ThreeBackground() {
     const distantPlanet = new THREE.Mesh(
       new THREE.SphereGeometry(0.78, isLowPower ? 14 : 18, isLowPower ? 14 : 18),
       new THREE.MeshStandardMaterial({
-        color: "#fb7185",
-        emissive: "#3b1020",
+        color: "#7c6cf0",
+        emissive: "#1c1246",
         roughness: 0.88,
         metalness: 0.06,
         transparent: true,
@@ -147,17 +147,6 @@ export default function ThreeBackground() {
     const stars = new THREE.Points(starsGeometry, starsMaterial);
     scene.add(stars);
 
-    const nebula = new THREE.Mesh(
-      new THREE.PlaneGeometry(22, 22),
-      new THREE.MeshBasicMaterial({
-        color: "#6d28d9",
-        transparent: true,
-        opacity: isLowPower ? 0.07 : 0.1,
-      }),
-    );
-    nebula.position.set(0, 0, -12);
-    scene.add(nebula);
-
     const pointer = { x: 0, y: 0 };
     let frameId = 0;
     let isVisible = !document.hidden;
@@ -175,13 +164,14 @@ export default function ThreeBackground() {
       camera.updateProjectionMatrix();
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1 : 1.25));
       renderer.setSize(window.innerWidth, window.innerHeight);
+      if (prefersReducedMotion) renderer.render(scene, camera);
     };
 
     const handleVisibilityChange = () => {
       isVisible = !document.hidden;
     };
 
-    const clock = new THREE.Clock();
+    const startTime = performance.now();
 
     const animate = (time) => {
       if (!isVisible) {
@@ -195,7 +185,7 @@ export default function ThreeBackground() {
       }
 
       lastTime = time;
-      const elapsed = clock.getElapsedTime();
+      const elapsed = (time - startTime) / 1000;
 
       planet.rotation.y = elapsed * 0.09;
       planet.rotation.z = Math.sin(elapsed * 0.15) * 0.08;
@@ -204,7 +194,6 @@ export default function ThreeBackground() {
       orbitRing.rotation.z = 0.28 + elapsed * 0.025;
       distantPlanet.rotation.y = elapsed * 0.05;
       distantPlanet.position.y = 1.7 + Math.sin(elapsed * 0.22) * 0.22;
-      nebula.rotation.z = Math.sin(elapsed * 0.04) * 0.08;
 
       heroGroup.position.x += ((pointer.x * sceneConfig.driftX) - heroGroup.position.x) * 0.02;
       heroGroup.position.y += ((pointer.y * sceneConfig.driftY) - heroGroup.position.y) * 0.02;
@@ -226,7 +215,12 @@ export default function ThreeBackground() {
     if (!prefersReducedMotion) {
       window.addEventListener("pointermove", handlePointerMove, { passive: true });
     }
-    frameId = window.requestAnimationFrame(animate);
+    // With reduced motion, draw a single still frame instead of looping.
+    if (prefersReducedMotion) {
+      renderer.render(scene, camera);
+    } else {
+      frameId = window.requestAnimationFrame(animate);
+    }
 
     return () => {
       window.cancelAnimationFrame(frameId);
@@ -244,8 +238,6 @@ export default function ThreeBackground() {
       orbitRing.material.dispose();
       distantPlanet.geometry.dispose();
       distantPlanet.material.dispose();
-      nebula.geometry.dispose();
-      nebula.material.dispose();
 
       renderer.dispose();
 

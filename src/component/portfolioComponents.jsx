@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useCountUp, useFadeIn } from "./portfolioHooks";
 
 export function FadeSection({ children, style }) {
@@ -44,48 +45,131 @@ export function SkillBar({ name, level }) {
   );
 }
 
+export function SectionHeading({ eyebrow, lead, accent, children }) {
+  return (
+    <header className="section-head" data-heading>
+      <span className="eyebrow">{eyebrow}</span>
+      <h2 className="section-title">
+        <span className="title-mask">
+          <span className="title-line">
+            {lead} <span className="grad-text">{accent}</span>
+          </span>
+        </span>
+      </h2>
+      {children ? <p className="section-sub">{children}</p> : null}
+    </header>
+  );
+}
+
 export function StatCard({ icon, val, suffix, label, run, style }) {
   const count = useCountUp(val, run);
 
   return (
-    <div
-      style={{
-        textAlign: "center",
-        padding: "2.5rem 2rem",
-        animation: run ? "fadeInScale 0.8s ease-out forwards" : "none",
-        ...style,
-      }}
-    >
-      <div style={{ fontSize: "2.2rem", marginBottom: "0.5rem" }}>{icon}</div>
-      <div
-        className="stat-num grad-text"
-        style={{
-          transition: "transform 0.3s ease-out",
-          transform: run ? "scale(1)" : "scale(0.8)",
-          opacity: run ? 1 : 0.7,
-        }}
-      >
+    <div className={`stat-card ${run ? "is-running" : ""}`} style={style}>
+      <div className="stat-icon" aria-hidden="true">{icon}</div>
+      <div className="stat-num grad-text" aria-label={`${val}${suffix}`}>
         {count}
         {suffix}
       </div>
-      <div style={{ color: "#8888aa", fontSize: "0.85rem", marginTop: "0.4rem", fontWeight: 500 }}>{label}</div>
+      <div className="stat-label">{label}</div>
     </div>
   );
 }
 
+const EXIT_MS = 260;
+
 export function CertificateModal({ activeCert, onClose }) {
+  const [closing, setClosing] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
+  const [origin, setOrigin] = useState("50% 50%");
+  const closeRef = useRef(null);
+  const timer = useRef(0);
+
+  const requestClose = useCallback(() => {
+    setClosing(true);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(onClose, EXIT_MS);
+  }, [onClose]);
+
+  const requestCloseRef = useRef(requestClose);
+  useEffect(() => {
+    requestCloseRef.current = requestClose;
+  }, [requestClose]);
+
+  useEffect(() => {
+    if (!activeCert) return undefined;
+
+    setClosing(false);
+    setZoomed(false);
+    const opener = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+
+    const handleKey = (event) => {
+      if (event.key === "Escape") requestCloseRef.current();
+      if (event.key === "Tab") {
+        const items = [...document.querySelectorAll(".cert-modal button")];
+        const next = (items.indexOf(document.activeElement) + (event.shiftKey ? -1 : 1) + items.length) % items.length;
+        event.preventDefault();
+        items[next]?.focus();
+      }
+    };
+    document.addEventListener("keydown", handleKey);
+
+    return () => {
+      window.clearTimeout(timer.current);
+      document.removeEventListener("keydown", handleKey);
+      document.body.style.overflow = previousOverflow;
+      opener?.focus?.({ preventScroll: true });
+    };
+  }, [activeCert]);
+
   if (!activeCert) {
     return null;
   }
 
-  return (
-    <div className="cert-modal" onClick={onClose}>
-      <button className="cert-modal-close" onClick={onClose} aria-label="Close certificate">
+  const trackOrigin = (event) => {
+    const box = event.currentTarget.getBoundingClientRect();
+    setOrigin(`${((event.clientX - box.left) / box.width) * 100}% ${((event.clientY - box.top) / box.height) * 100}%`);
+  };
+
+  return createPortal(
+    <div
+      className={`cert-modal ${closing ? "is-closing" : ""}`}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${activeCert.title} certificate`}
+      onClick={requestClose}
+    >
+      <button ref={closeRef} type="button" className="cert-modal-close" onClick={requestClose} aria-label="Close certificate">
         ×
       </button>
-      <div className="cert-modal-inner" onClick={(event) => event.stopPropagation()}>
-        <img className="cert-modal-img" src={activeCert.image} alt={`${activeCert.title} certificate`} />
-      </div>
-    </div>
+      <figure className="cert-modal-inner" onClick={(event) => event.stopPropagation()}>
+        <button
+          type="button"
+          className={`cert-modal-zoom ${zoomed ? "is-zoomed" : ""}`}
+          aria-pressed={zoomed}
+          aria-label={zoomed ? "Zoom out" : "Zoom in"}
+          onClick={(event) => {
+            trackOrigin(event);
+            setZoomed((value) => !value);
+          }}
+          onPointerMove={zoomed ? trackOrigin : undefined}
+        >
+          <img
+            className="cert-modal-img"
+            style={{ transformOrigin: origin }}
+            src={activeCert.image}
+            alt={`${activeCert.title} certificate`}
+          />
+        </button>
+        <figcaption>
+          <strong>{activeCert.title}</strong>
+          <span>{activeCert.org}</span>
+        </figcaption>
+      </figure>
+    </div>,
+    document.body,
   );
 }
